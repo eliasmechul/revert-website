@@ -11,5 +11,17 @@
         "28:09:6E:A8:F2:7C:C0:5A:14:98:FB:D7:3B:6D:59:E0:06:01:55:68:E1:77:36:82:03:3F:B5:56:AF:23:73:AC"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.revert.app",
+      "sha256_cert_fingerprints": [
+        "74:8F:47:0A:E7:13:09:C7:AD:6B:ED:A2:9C:7A:E2:8A:E7:3D:AB:52:1F:67:F0:09:2A:5B:21:27:9B:66:52:E6"
+      ]
+    }
   }
 ]

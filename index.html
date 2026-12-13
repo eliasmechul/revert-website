@@ -1420,6 +1420,7 @@ html.sheet-open{overflow:hidden}
    permanent scrollbars (mouse connected) — that pushed the page and the Read more panels to the left in Safari */
 html,body{overflow-x:clip;max-width:100%}
 .view,.view section,.view article{max-width:100%}
+.view section.meaning{max-width:none}   /* this band runs edge to edge */
 .view :is(p,li,h2,h3,h4,blockquote,cite){overflow-wrap:break-word}
 :is([class*="grid"],[class*="list"])>*{min-width:0}
 @supports not (overflow:clip){html,body{overflow-x:hidden}}
@@ -1957,28 +1958,20 @@ html.standalone .snd-fab{margin-bottom:env(safe-area-inset-bottom,0px)}
 html.standalone #sheet{padding-bottom:env(safe-area-inset-bottom,0px)}
 /* ===== The installed app opens on its own home screen (not the website's landing page) ===== */
 .app-home{display:none}
-html.standalone #view-learn>header.hero{display:block;min-height:0;height:clamp(300px,38svh,360px);padding:0;border-radius:0 0 30px 30px;box-shadow:none;margin-bottom:-30px;z-index:2}
+html.standalone #view-learn>header.hero{display:flex;flex-direction:column;align-items:stretch;height:auto;min-height:clamp(540px,76svh,660px);padding:calc(var(--tb-h) + 12px + env(safe-area-inset-top,0px)) 18px 46px;border-radius:0 0 30px 30px;box-shadow:none;margin-bottom:-30px;z-index:2}
+html.standalone .brand-word{display:inline}   /* the app shows its name, also on narrow phones */
 html.standalone #view-learn>header.hero .hero-inner{display:none}
 html.standalone #view-learn>header.hero canvas.dune{-webkit-mask-image:linear-gradient(180deg,transparent 28%,#000 60%);mask-image:linear-gradient(180deg,transparent 28%,#000 60%)}
-html.standalone .ah-greet{position:absolute;z-index:3;inset-inline:18px;top:calc(var(--tb-h) + 14px + env(safe-area-inset-top,0px));text-shadow:0 1px 14px rgba(10,16,20,.55)}
-html.standalone .ah-greet .ah-date{margin:0}
+html.standalone .ah-greet{position:relative;z-index:3;text-align:center;text-shadow:0 1px 14px rgba(10,16,20,.7)}
+.ah-bsm{font-family:var(--arabic);font-size:clamp(24px,7.4vw,32px);line-height:1.8;color:#E9C168;margin:0}
+.ah-bsm-tr{margin:2px auto 0;max-width:300px;color:#E3E9EC;font-size:14px;line-height:1.45}
+html.standalone .ah-hero-card{position:relative;z-index:3;margin-top:26px;padding-inline:14px}
+.ah-btn{display:flex;width:100%;justify-content:center;align-items:center;min-height:54px;border:0;border-radius:16px;background:linear-gradient(180deg,#F6D594,#E5B25D);color:#2A1D05;font:inherit;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 8px 22px rgba(229,178,93,.25)}
+.ah-btn:active{transform:scale(.985)}
 html.standalone .app-home{display:block;color-scheme:dark;--ink:#EEF2F4;--muted:#A9B8C5;--tile:#79D3CC;--gold:#E9C168;--line:rgba(255,255,255,.14);color:var(--ink);
   position:relative;z-index:1;background:radial-gradient(120% 60% at 85% 0%,#1F3642 0%,#0E1418 70%);padding:50px 18px 24px;margin-inline:calc(50% - 50vw)}
-html.standalone .app-home>.ah-card:first-child{position:relative;z-index:3;margin-top:-20px;background:rgba(24,34,42,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.ah-hi{font-family:var(--arabic);font-size:32px;line-height:1.4;color:var(--gold);margin:0}
-.ah-date{margin:2px 0 18px;color:var(--muted);font-size:14px;letter-spacing:.04em}
 .ah-card{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:22px;padding:16px;margin:0 0 14px}
-.ah-cont{display:flex;gap:14px;align-items:center}
-.ah-ring{flex:none;width:68px;height:68px;position:relative}
-.ah-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ah-ring circle{fill:none;stroke-width:6;stroke-linecap:round}
-.ah-ring .tr{stroke:rgba(255,255,255,.14)}
-.ah-ring .pr{stroke:var(--tile);transition:stroke-dasharray .5s ease}
-.ah-ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;direction:ltr}
 .ah-kicker{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.ah-title{margin:3px 0 0;font-size:21px;line-height:1.25;font-weight:600;color:var(--ink)}
-.ah-btn{display:flex;width:100%;justify-content:center;align-items:center;min-height:54px;margin-top:16px;border:0;border-radius:16px;background:linear-gradient(180deg,#F6D594,#E5B25D);color:#2A1D05;font:inherit;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 8px 22px rgba(229,178,93,.25)}
-.ah-btn:active{transform:scale(.985)}
 .ah-ayah{width:100%;display:block;text-align:start;color:var(--ink);font:inherit;cursor:pointer}
 .ah-ayah .ar{display:block;font-size:27px;line-height:2;color:var(--gold);text-align:start}
 .ah-ayah .tr{display:block;margin-top:8px;font-size:15.5px;line-height:1.55;color:#DCE4E9}
@@ -5696,8 +5689,6 @@ function renderAppHome(){
   const box=$("appHome"); if(!box||!APP)return;
   const t=L(), u=t.ui, S=t.steps, total=BASE.length, done=state.done.length;
   const next=BASE.findIndex((_,i)=>!state.done.includes(i)), finished=next<0;
-  const C=2*Math.PI*28, dash=(done/total*C).toFixed(1)+" "+C.toFixed(1);
-  let date=""; try{date=new Intl.DateTimeFormat(state.lang==="zh"?"zh-CN":state.lang,{weekday:"long",day:"numeric",month:"long"}).format(new Date());}catch(e){}
   let ayah="";
   try{
     const all=QURAN.flatMap(q=>q.ayahs.map((a,i)=>({q,a,i}))), d=all[Math.floor(Date.now()/864e5)%all.length], tk=TR_KEY[state.lang];
@@ -5707,18 +5698,18 @@ function renderAppHome(){
   const ico={pray:'<path d="M3 21h18"/><path d="M5 21v-7a7 7 0 0 1 14 0v7"/><path d="M12 3v3"/>',heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',questions:'<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',community:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/>'};
   const tile=(v,label)=>`<button type="button" class="ah-tile" data-go="${v}"><svg viewBox="0 0 24 24" aria-hidden="true">${ico[v]}</svg>${esc(label)}</button>`;
   const hero=document.querySelector("#view-learn>header.hero");
+  const view=$("view-learn");
+  if(view.lastElementChild!==box)view.appendChild(box);   /* after the start comes One God, as on the website; the app's cards close the walk */
   if(hero){
-    if(box.previousElementSibling!==hero)hero.after(box);   /* the scene comes first, the cards rest on it */
     let g=hero.querySelector(".ah-greet"); if(!g){g=document.createElement("div");g.className="ah-greet";hero.appendChild(g);}
-    g.innerHTML=`<p class="ah-hi"><span class="ar" lang="ar" dir="rtl">السلام عليكم</span></p><p class="ah-date">${esc(date)}</p>`;
+    g.innerHTML=`<p class="ah-bsm" lang="ar" dir="rtl">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>${u.basmalaTr?`<p class="ah-bsm-tr" dir="auto">${esc(u.basmalaTr)}</p>`:""}`;
+    let slot=hero.querySelector(".ah-hero-card"); if(!slot){slot=document.createElement("div");slot.className="ah-hero-card";hero.appendChild(slot);}
+    slot.innerHTML=`<button type="button" class="ah-btn" id="ahGo">${esc(finished?u.appReview:(done===0?u.startHere:fmt(u.continueAt,{n:next+1})))}</button>`;
+    $("ahGo").onclick=()=>jumpTo(finished?0:next);
   }
-  box.innerHTML=`<div class="ah-card"><div class="ah-cont"><div class="ah-ring" aria-hidden="true"><svg viewBox="0 0 68 68"><circle class="tr" cx="34" cy="34" r="28"/><circle class="pr" cx="34" cy="34" r="28" stroke-dasharray="${dash}"/></svg><b>${done}/${total}</b></div>
-      <div><p class="ah-kicker">${esc(finished?fmt(u.appAllDone,{t:total}):fmt(u.appStepOf,{n:next+1,t:total}))}</p>${finished?"":`<p class="ah-title">${esc((S[next]&&S[next].name)||"")}</p>`}</div></div>
-      <button type="button" class="ah-btn" id="ahGo">${esc(finished?u.appReview:(done===0?u.startHere:fmt(u.continueAt,{n:next+1})))}</button></div>
-    ${ayah}
+  box.innerHTML=`${ayah}
     <div class="ah-tiles">${tile("pray",u.tbPray)}${tile("heart",u.tbHeart)}${tile("questions",u.tbQ)}${tile("community",u.tbCom)}</div>
     <a class="ah-follow" href="https://www.instagram.com/revert_community/" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8"/></svg>${esc(u.appFollow)}</a>`;
-  $("ahGo").onclick=()=>jumpTo(finished?0:next);
   box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>showView(b.dataset.go,true));
   const ay=box.querySelector(".ah-ayah"); if(ay)ay.onclick=()=>openSurah(+ay.dataset.sn);
 }
